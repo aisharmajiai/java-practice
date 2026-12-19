@@ -13,28 +13,37 @@ public class LruCacheWitLinkedHashMap {
 
         LruCache(int capacity) {
 
+            // A cache must retain at least one entry.
             if (capacity < 1) {
                 throw new IllegalArgumentException("capacity");
             }
 
             this.capacity = capacity;
-            
+
+            /*
+             * Access-order mode true makes get() move an entry to the end
+             * of the map, so the least recently used entry remains at the
+             * beginning.
+             */
             entries = new LinkedHashMap<>(16, 0.75f, true) {
 
                 @Override
                 protected boolean removeEldestEntry(
                         Map.Entry<K, V> eldest) {
 
+                    // Remove the first entry after the cache exceeds capacity.
                     return size() > LruCache.this.capacity;
                 }
             };
         }
 
         V get(K key) {
+            // Reading an entry also updates its position in the LRU order.
             return entries.get(key);
         }
 
         void put(K key, V value) {
+            // Adding or updating a key makes it the most recently used entry.
             entries.put(key, value);
         }
 

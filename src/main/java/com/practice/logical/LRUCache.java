@@ -6,7 +6,7 @@ import java.util.Map;
 
 public class LRUCache {
 
-    // Doubly Linked List Node
+    // Doubly linked list node; each node stores one cache entry.
     static class Node {
         int key;
         int value;
@@ -26,12 +26,13 @@ public class LRUCache {
     private final Node head;
     private final Node tail;
 
-    // Constructor
+    // Capacity defines the maximum number of entries in the cache.
     public LRUCache(int capacity) {
 
         this.capacity = capacity;
         this.map = new HashMap<>();
 
+        // Dummy head and tail nodes simplify insertion and removal logic.
         head = new Node(0, 0);
         tail = new Node(0, 0);
 
@@ -39,7 +40,7 @@ public class LRUCache {
         tail.prev = head;
     }
 
-    // Remove an existing node from linked list
+    // Disconnect a node from its previous and next nodes.
     private void removeNode(Node node) {
 
         Node prevNode = node.prev;
@@ -49,7 +50,7 @@ public class LRUCache {
         nextNode.prev = prevNode;
     }
 
-    // Add node immediately after HEAD
+    // Insert a node immediately after head, marking it as most recently used.
     private void addNode(Node node) {
 
         Node nextNode = head.next;
@@ -61,14 +62,14 @@ public class LRUCache {
         nextNode.prev = node;
     }
 
-    // Move node to MRU position
+    // Move an existing entry to the MRU position.
     private void moveToHead(Node node) {
 
         removeNode(node);
         addNode(node);
     }
 
-    // Get value by key
+    // Return -1 for a missing key; otherwise refresh the entry's recency.
     public int get(int key) {
 
         if (!map.containsKey(key)) {
@@ -77,18 +78,20 @@ public class LRUCache {
 
         Node node = map.get(key);
 
+        // A successful lookup makes this entry the most recently used.
         moveToHead(node);
 
         return node.value;
     }
 
-    // Insert or update value
+    // Insert a new entry or update and refresh an existing one.
     public void put(int key, int value) {
 
         if (map.containsKey(key)) {
 
             Node node = map.get(key);
 
+            // Update the value while retaining the existing node in the list.
             node.value = value;
 
             moveToHead(node);
@@ -97,16 +100,19 @@ public class LRUCache {
 
             Node newNode = new Node(key, value);
 
+            // The map provides fast key lookup; the list provides LRU order.
             map.put(key, newNode);
 
             addNode(newNode);
 
             if (map.size() > capacity) {
 
+                // The node before tail is the least recently used entry.
                 Node lruNode = tail.prev;
 
                 removeNode(lruNode);
 
+                // Remove from the map as well as from the linked list.
                 map.remove(lruNode.key);
             }
         }
