@@ -3,8 +3,10 @@ package com.practice.logical;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class GroupAnagrams {
     // Method to group anagrams using a HashMap
@@ -50,6 +52,22 @@ public class GroupAnagrams {
         return new ArrayList<>(groups.values());
     }
 
+    public static List<List<String>> groupAnagramsWithStreams(String[] words) {
+        if(words == null || words.length == 0) {
+            return List.of(); // Return empty list for null or empty input
+        }
+        Map<String, List<String>> anagramGroups = Arrays.stream(words)
+            .collect(Collectors.groupingBy(word -> {
+                char[] chars = word.toCharArray();
+                Arrays.sort(chars);
+                return new String(chars);
+            },
+        LinkedHashMap::new, 
+        Collectors.toList()
+        ));
+        return new ArrayList<>(anagramGroups.values());
+    }
+
     public static void main(String[] args) {
         String[] words = {"eat", "tea", "tan", "ate", "nat", "bat"};
         List<List<String>> groupedAnagrams = groupAnagrams(words);
@@ -57,5 +75,8 @@ public class GroupAnagrams {
 
         List<List<String>> groupedAnagramsBruteForce = groupAnagramsBruteForce(words);
         System.out.println("Grouped Anagrams (Brute Force): " + groupedAnagramsBruteForce);
+
+        List<List<String>> groupedAnagramsWithStreams = groupAnagramsWithStreams(words);
+        System.out.println("Grouped Anagrams (Using Streams): " + groupedAnagramsWithStreams);
     }
 }
