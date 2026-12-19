@@ -1,4 +1,4 @@
-package com.microservices.smsservice;
+package com.practice.streams;
 
 import java.util.Arrays;
 import java.util.List;

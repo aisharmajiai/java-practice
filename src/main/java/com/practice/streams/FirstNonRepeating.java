@@ -1,4 +1,4 @@
-package com.microservices.smsservice;
+package com.practice.streams;
 
 public class FirstNonRepeating {
     // Find the First Non-Repeating Character in a String. Return -1 if None Exists

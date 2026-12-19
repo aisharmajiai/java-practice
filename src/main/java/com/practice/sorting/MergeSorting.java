@@ -1,4 +1,4 @@
-package com.microservices.smsservice;
+package com.practice.sorting;
 
 import java.util.Arrays;
 
