@@ -1,5 +1,8 @@
 package com.practice.streams;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class FirstNonRepeating {
     // Find the First Non-Repeating Character in a String. Return -1 if None Exists
     public static int firstNonRepeatingCharacter(String str) {
@@ -21,7 +24,7 @@ public class FirstNonRepeating {
     }
 
     public static int firstNonRepeatingUsingHashMap(String str) {
-        java.util.Map<Character, Integer> charCountMap = new java.util.HashMap<>();
+        Map<Character, Integer> charCountMap = new HashMap<>();
 
         // Count the occurrences of each character
         for (char c : str.toCharArray()) {
@@ -38,7 +41,7 @@ public class FirstNonRepeating {
         return -1; // Return -1 if no non-repeating character exists
     }
     public static int firstNonRepeatingUsingLinkedHashMap(String str) {
-        java.util.Map<Character, Integer> charCountMap = new java.util.LinkedHashMap<>();
+        Map<Character, Integer> charCountMap = new java.util.LinkedHashMap<>();
 
         // Count the occurrences of each character
         for (char c : str.toCharArray()) {
