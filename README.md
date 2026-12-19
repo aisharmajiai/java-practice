@@ -29,6 +29,7 @@ java -cp target/classes com.practice.Main
 # Logical problems
 java -cp target/classes com.practice.logical.FirstUniqueChar
 java -cp target/classes com.practice.logical.GroupAnagrams
+java -cp target/classes com.practice.logical.LongestSubstring
 java -cp target/classes com.practice.logical.MoveZeros
 java -cp target/classes com.practice.logical.Palindrome
 java -cp target/classes com.practice.logical.SecondLargest
@@ -58,5 +59,6 @@ src/main/java/com/practice/
 - Logical problem solving
 - Bubble sort and merge sort
 - HashMap and LinkedHashMap usage
+- HashSet and sliding window algorithms
 - Java streams
 - First unique or non-repeating character algorithms
